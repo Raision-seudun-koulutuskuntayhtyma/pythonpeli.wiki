@@ -26,8 +26,6 @@ Lisää `main.py`-tiedostoon pelin perusrunko:
 ```python
 import pygame
 
-TAUSTAVARI = (180, 180, 240)  # (Red, Green, Blue), 0...255
-
 
 def main():
     peli = Peli()
@@ -37,7 +35,6 @@ def main():
 class Peli:
     def __init__(self):
         self.ajossa = True
-        self.naytto = None
  
     def aja(self):
         self.alustus()
@@ -58,10 +55,7 @@ class Peli:
         pass
 
     def renderointi(self):
-        self.naytto.fill(TAUSTAVARI)  # (Red, Green, Blue)
-        self.naytto.blit(self.kuva, (0, 0))
-        pygame.display.flip()
-        self.kello.tick(60)  # 60 fps (frames per second)
+        pass
 
     def lopetus(self):
         pygame.quit()
