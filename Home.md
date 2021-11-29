@@ -126,3 +126,36 @@ if __name__ == "__main__" :
     main()
 ```
 
+
+## Liikutus hiiren sijainnin mukaan
+
+Lisää `alustus`-metodin loppuun:
+```python
+        self.sijainti = (400, 300)
+        self.nappi_pohjassa = False
+```
+
+Ja tapahtuma-metodiin:
+
+```python
+    def tapahtuma(self, event):
+        if event.type == pygame.QUIT:
+            self.ajossa = False
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            self.nappi_pohjassa = True
+        elif event.type == pygame.MOUSEBUTTONUP:
+            self.nappi_pohjassa = False
+```
+
+Pelilogiikkaan:
+```python
+    def pelilogiikka(self):
+        if self.nappi_pohjassa:
+            self.sijainti = pygame.mouse.get_pos()
+        self.kulma = (self.kulma - 3) % 360
+```
+
+Renderöinnissä sijainti lasketaan `self.sijainti`-muuttujasta:
+```python
+        laatikko = kuva.get_rect(center=self.sijainti)
+```
