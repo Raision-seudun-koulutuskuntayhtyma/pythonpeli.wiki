@@ -113,7 +113,8 @@ class Peli:
     def renderointi(self):
         self.naytto.fill(TAUSTAVARI)  # (Red, Green, Blue)
         kuva = pygame.transform.rotozoom(self.kuva_pieni, self.kulma, 1)
-        self.naytto.blit(kuva, (0, 0))
+        laatikko = kuva.get_rect(center=(400, 300))
+        self.naytto.blit(kuva, laatikko.topleft)
         pygame.display.flip()
         self.kello.tick(60)  # 60 fps (frames per second)
 
