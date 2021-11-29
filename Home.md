@@ -65,3 +65,63 @@ if __name__ == "__main__" :
     main()
 ```
 
+# Kuvan lataus ja pyöritys
+```python
+import pygame
+
+TAUSTAVARI = (180, 180, 240)  # (Red, Green, Blue), 0...255
+
+
+def main():
+    peli = Peli()
+    peli.aja()
+
+
+class Peli:
+    def __init__(self):
+        self.ajossa = True
+        self.naytto = None
+        self.leveys = 800
+        self.korkeus = 600
+        self.nayton_koko = (self.leveys, self.korkeus)
+ 
+    def aja(self):
+        self.alustus()
+        while self.ajossa:
+            for event in pygame.event.get():
+                self.tapahtuma(event)
+            self.pelilogiikka()
+            self.renderointi()
+        self.lopetus()
+
+    def alustus(self):
+        pygame.init()
+        self.kello = pygame.time.Clock()
+        self.naytto = pygame.display.set_mode(
+            self.nayton_koko, pygame.HWSURFACE | pygame.DOUBLEBUF)
+        self.kuva_iso = pygame.image.load("rocket_883.png")
+        self.kuva_pieni = pygame.transform.rotozoom(self.kuva_iso, 0, 0.25)
+        self.kulma = 0
+
+    def tapahtuma(self, event):
+        if event.type == pygame.QUIT:
+            self.ajossa = False
+
+    def pelilogiikka(self):
+        self.kulma -= 3
+
+    def renderointi(self):
+        self.naytto.fill(TAUSTAVARI)  # (Red, Green, Blue)
+        kuva = pygame.transform.rotozoom(self.kuva_pieni, self.kulma, 1)
+        self.naytto.blit(kuva, (0, 0))
+        pygame.display.flip()
+        self.kello.tick(60)  # 60 fps (frames per second)
+
+    def lopetus(self):
+        pygame.quit()
+ 
+
+if __name__ == "__main__" :
+    main()
+```
+
